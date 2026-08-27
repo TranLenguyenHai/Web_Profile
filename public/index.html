@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Lê Nguyên Hải - Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-shapes {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .shape {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            border-radius: 50%;
+            animation: float 10s infinite alternate;
+        }
+        .shape-1 {
+            background: linear-gradient(110deg, #3b82f6, #8b5cf6);
+            width: 400px; height: 400px;
+            top: -100px; left: -100px;
+        }
+        .shape-2 {
+            background: linear-gradient(110deg, #ec4899, #8b5cf6);
+            width: 300px; height: 300px;
+            bottom: -50px; right: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.2); }
+        }
+
+        /* Utilities */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Header / Hero */
+        header {
+            margin-top: 5vh;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            padding: 5px;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        .name {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        .title {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .contact-item {
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .contact-item:hover {
+            color: var(--primary);
+        }
+
+        /* Education */
+        .edu-timeline {
+            border-left: 2px solid var(--primary);
+            padding-left: 1.5rem;
+            margin-left: 1rem;
+        }
+        .edu-item h3 {
+            color: var(--text-main);
+            font-size: 1.2rem;
+        }
+        .edu-item .date {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.3rem 0;
+        }
+        .edu-item p { color: var(--text-muted); }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            gap: 2rem;
+        }
+        .project-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .project-desc {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+        .project-desc li {
+            margin-bottom: 0.5rem;
+            margin-left: 1.2rem;
+        }
+        .project-desc strong {
+            color: #cbd5e1;
+        }
+        .project-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .project-link:hover { text-decoration: underline; }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .skill-group h3 {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .tag {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #93c5fd;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .name { font-size: 2.5rem; }
+            .container { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <!-- Avatar Placeholder (You can change src to your actual photo) -->
+            <img src="https://ui-avatars.com/api/?name=Nguyen+Hai&background=3b82f6&color=fff&size=150" alt="Trần Lê Nguyên Hải" class="avatar">
+            <h1 class="name">TRẦN LÊ NGUYÊN HẢI</h1>
+            <p class="title">Information Technology Student</p>
+            
+            <div class="contact-info">
+                <a href="mailto:nguyenhai0985525413@gmail.com" class="contact-item"><i class="fas fa-envelope"></i> nguyenhai0985525413@gmail.com</a>
+                <a href="tel:0985525413" class="contact-item"><i class="fas fa-phone"></i> 0985525413</a>
+                <span class="contact-item"><i class="fas fa-location-dot"></i> Da Nang City, VietNam</span>
+                <a href="https://github.com/TranLenguyenHai" target="_blank" class="contact-item"><i class="fab fa-github"></i> github.com/TranLenguyenHai</a>
+            </div>
+        </header>
+
+        <!-- Education Section -->
+        <section style="margin-bottom: 4rem;">
+            <h2 class="section-title">Education</h2>
+            <div class="glass-card">
+                <div class="edu-timeline">
+                    <div class="edu-item">
+                        <h3>Vietnam - Korea University of Information and Communication Technology (VKU)</h3>
+                        <p class="date"><i class="far fa-calendar-alt"></i> October 2023 - June 2027 (expected)</p>
+                        <p>Bachelor of Information Technology, Third-year Student</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section style="margin-bottom: 4rem;">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="glass-card skills-container">
+                <div class="skill-group">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">PHP</span>
+                        <span class="tag">HTML</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>Tools & Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Git</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>OS</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Windows</span>
+                        <span class="tag">Linux</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section style="margin-bottom: 4rem;">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="glass-card project-item">
+                    <h3>SmartLib AI Ecosystem <span style="font-size: 0.9rem; color: #94a3b8; font-weight: normal;">(NFC & AI Authentication)</span></h3>
+                    <ul class="project-desc">
+                        <li><strong>Mobile Application (Flutter):</strong> Engineered a reader-facing mobile app integrating NFC technology to facilitate rapid book borrowing/returning, book searching, and displaying personalized recommendations.</li>
+                        <li><strong>Web Admin Dashboard:</strong> Developed a web interface for librarians to efficiently manage book inventory, user information, track borrowing transactions, and monitor library operational statistics.</li>
+                        <li><strong>Backend System (FastAPI):</strong> Architected the core business logic using Python and a cloud-based PostgreSQL database (Neon), featuring an AI-driven recommendation engine utilizing TF-IDF and Cosine Similarity.</li>
+                    </ul>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card project-item">
+                    <h3>Automation Shipping Cost Optimization System</h3>
+                    <ul class="project-desc">
+                        <li><strong>Core Application (Laravel & Supabase):</strong> Developed a robust web application using Laravel to manage shipping requests, seamlessly integrating Supabase for secure user authentication and real-time database management.</li>
+                        <li><strong>Workflow Automation (n8n):</strong> Engineered complex automated workflows using n8n to integrate with multiple carrier APIs, dynamically compare shipping rates, and route orders to the most cost-effective provider.</li>
+                        <li><strong>Infrastructure & Deployment (Docker & Linux):</strong> Containerized the entire system and its services using Docker, deploying them on a Linux environment to ensure high availability, scalability, and simplified maintenance.</li>
+                    </ul>
+                    <a href="http://103.118.29.21:8080/login" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Project</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Trần Lê Nguyên Hải. All rights reserved.</p>
+    </footer>
+</body>
+</html>
